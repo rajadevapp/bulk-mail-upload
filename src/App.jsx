@@ -16,13 +16,6 @@ function App() {
 
   return (
     <>
-        {/* <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<FileUpload/>}/>
-                {/* <Route path='/' element={<BulkDataList/>}/> 
-                <Route path="/fromMail" element={<FromMail/>}/>
-            </Routes>
-        </BrowserRouter> */}
       <BrowserRouter>
         <Routes>
           <Route element={<GuestRoute/>}>
@@ -31,6 +24,7 @@ function App() {
           </Route>
           <Route element={<ProtectedRoute/>}>
             <Route path='/bulk-mail' element={user?.role == 'admin' ?  <BulkDataList/> : <FileUpload/>}/>
+            <Route path='/' element={user?.role == 'admin' ?  <BulkDataList/> : <FileUpload/>}/>
             <Route path="/fromMail" element={<FromMail/>}/>
           </Route>
       </Routes>
